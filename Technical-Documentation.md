@@ -3,7 +3,8 @@
 Dec 2023:
 Whenever a record gets saved after editing (minor/major/repealed), the record's updateDate field is updated with the current timestamp. The next time the record is edited and saved, the API can check the admin's updateDate with the one in the database. If the two match, then no changes have been made to the record while the admin was making edits. If they do not match, then someone else has saved a record intermediately and the admin's local version of the record may be out of date. They will have to pull from the database again before saving their changes to ensure their changes are up to date.
 
-![image](https://github.com/bcgov/parks-data-register/assets/38668130/98c94c95-7aa0-4b2d-81ae-1ff823e05c1d)
+
+![image](https://github.com/bcgov/parks-data-register/assets/38668130/213ea982-0c76-465e-a109-c3839e6b879e)
 
 
 We can use the updateDate field to enforce some simple chronological versioning on our records. If we provide the version with the payload, the API can conditionally perform its PUT actions if the version provided is correct, otherwise return 400.
