@@ -1,30 +1,100 @@
-#### Getting environment configuration
-#### Searching the data register
-#### Searching the data register
+Note: All api calls require setting of the header `Authorization: None`
+
 #### Searching the data register
 
 <details>
- <summary><code>POST</code> <code><b>/</b></code> <code>(overwrites all in-memory stub and/or proxy-config)</code></summary>
+ <summary><code>GET</code> <code><b>/</b></code> <code>(Search the data register)</code></summary>
 
-##### Parameters
+##### Query String Parameters
 
 > | name      |  type     | data type               | description                                                           |
 > |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
-> | None      |  required | object (JSON or YAML)   | N/A  |
+> | text      |  required | string   | Provide text to search across the entire database  |
+> | type      |  optional | string   | `protectedArea` is the only option at this time  |
+> | status    |  optional | string   | Comma separated list of statuses: `established,repealed` |
+
+##### Headers
+
+> | name      |  type     | data type               | description                                                           |
+> |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
+> | Authorization      |  required | string   | Use the string `None`  |
+> | x-api-key      |  required | string   | Provide the api key given to you by the data register team  |
 
 
 ##### Responses
 
-> | http code     | content-type                      | response                                                            |
-> |---------------|-----------------------------------|---------------------------------------------------------------------|
-> | `201`         | `text/plain;charset=UTF-8`        | `Configuration created successfully`                                |
-> | `400`         | `application/json`                | `{"code":"400","message":"Bad Request"}`                            |
-> | `405`         | `text/html;charset=utf-8`         | None                                                                |
+> | http code     | content-type                      |
+> |---------------|-----------------------------------|
+> | `200`         | `application/json`        |
+
+<details>
+ <summary><code>Show example response</code></summary>
+
+> ```
+> {
+>     "code": 200,
+>     "data": {
+>         "total": {
+>             "value": 2,
+>             "relation": "eq"
+>         },
+>         "max_score": 6.8208785,
+>         "hits": [
+>             {
+>                 "_index": "main-index",
+>                 "_id": "8#Details",
+>                 "_score": 6.8208785,
+>                 "_source": {
+>                     "updateDate": "2023-12-08T00:23:47.720Z",
+>                     "notes": "",
+>                     "phoneticName": "",
+>                     "searchTerms": "",
+>                     "displayName": "Golden Ears Park",
+>                     "lastModifiedBy": "noreply@gov.bc.ca",
+>                     "audioClip": "",
+>                     "type": "protectedArea",
+>                     "legalName": "Golden Ears Park",
+>                     "sk": "Details",
+>                     "pk": "8",
+>                     "displayId": "0008",
+>                     "effectiveDate": "2023-12-03",
+>                     "createDate": "2023-09-15T17:13:14.633Z",
+>                     "status": "repealed"
+>                 }
+>             },
+>             {
+>                 "_index": "main-index",
+>                 "_id": "1080#Details",
+>                 "_score": 5.516701,
+>                 "_source": {
+>                     "updateDate": "2023-12-11T19:46:03.536Z",
+>                     "phoneticName": "",
+>                     "searchTerms": "test",
+>                     "displayName": "Golden Gate/Xáat Yádi Aani Conservancy abc",
+>                     "lastModifiedBy": "noreply@gov.bc.ca",
+>                     "audioClip": "",
+>                     "type": "protectedArea",
+>                     "legalName": "Golden Gate/Xáat Yádi Aani Conservancy",
+>                     "sk": "Details",
+>                     "pk": "1080",
+>                     "displayId": "1080",
+>                     "effectiveDate": "2012-05-31",
+>                     "createDate": "2023-09-15T17:13:14.633Z",
+>                     "status": "established"
+>                 }
+>             }
+>         ]
+>     },
+>     "msg": "Success",
+>     "error": null
+>  }
+>```
+</details>
 
 ##### Example cURL
 
 > ```javascript
->  curl -X POST -H "Content-Type: application/json" --data @post.json http://localhost:8889/
+>  curl "https://dev-data.bcparks.ca/api/search?text=Golden" -H "authorization: None" -H "accept: application/json" -H "x-api-key: <YOUR_API_KEY>"
 > ```
 
 </details>
