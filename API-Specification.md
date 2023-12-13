@@ -1,9 +1,57 @@
 Note: All api calls require setting of the header `Authorization: None`
 
+#### Getting web app configuration
+
+<details>
+ <summary><code>GET</code> <code><b>/api/config</b></code> <code>(Get Web Configuration)</code></summary>
+
+##### Query String Parameters
+
+> None
+
+##### Headers
+
+> None
+
+##### Responses
+
+> | http code     | content-type                      |
+> |---------------|-----------------------------------|
+> | `200`         | `application/json`        |
+
+<details>
+ <summary><code>Show example response</code></summary>
+
+> ```
+> {
+>    "code": 200,
+>    "data": {
+>        "KEYCLOAK_URL": "https://dev.loginproxy.gov.bc.ca/auth",
+>        "KEYCLOAK_ENABLED": true,
+>        "KEYCLOAK_REALM": "bcparks-service-transformation",
+>        "KEYCLOAK_CLIENT_ID": "data-register",
+>        "API_KEY": <API KEY>,
+>        "ENVIRONMENT": "dev",
+>        "configEndpoint": true,
+>        "logLevel": 0,
+>        "sk": "config",
+>        "API_LOCATION": "https://zloys5cfvf.execute-api.ca-central-1.amazonaws.com",
+>        "pk": "config",
+>        "API_PATH": "/api"
+>    },
+>    "msg": "Success",
+>    "error": null
+> }
+> ```
+
+</details>
+</details>
+
+
 #### Searching the data register
 
 <details>
- <summary><code>GET</code> <code><b>/search</b></code> <code>(Search the data register)</code></summary>
+ <summary><code>GET</code> <code><b>/api/search</b></code> <code>(Search the data register)</code></summary>
 
 ##### Query String Parameters
 
