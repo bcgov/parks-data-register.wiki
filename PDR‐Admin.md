@@ -1,7 +1,16 @@
 PDR-Admin is built using Angular 16 and is currently deployed in AWS.
 
 # Authentication
-PDR-Admin uses Keycloak for IDIR authentication.
+In order for a user to perform an authenticated request, the API service required the following:
+* JWT from OIDC after IDIR authentication
+* Api key
+
+The user will be prompted to log in if they are not logged in, have an invalid token or has an expired token. By logging in, they will authenticate with OIDC to get a JWT that will later be used for authenticated requests
+
+The API key is forwarded from AWS through the config service upon load of the application.
+
+Both of these components are put into the header of requests which is then picked up by the authorizer in AWS. 
+
 ![pdr-admin-authentication drawio](https://github.com/bcgov/parks-data-register/assets/10578223/583977d6-1752-409c-9414-8790962df827)
 
 # Components and services
