@@ -14,6 +14,8 @@ NGDS toolkit are common components and services created and maintained by Digita
 
 ![pdr-admin-components drawio](https://github.com/bcgov/parks-data-register/assets/10578223/4be30263-0630-49dd-8cff-23bf045cb7bf)
 
+## Protected Area Module
+
 ## Site routing
 
 # Services
