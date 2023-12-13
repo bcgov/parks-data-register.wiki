@@ -25,6 +25,8 @@ NGDS toolkit is comprised of common components and services created and maintain
 
 ## Protected Area Module
 
+Anything to do with protected areas is placed in a module. The structure of the protected areas module can be copied as a template for future record types.
+
 ![pdr-admin-protected-area-module drawio](https://github.com/bcgov/parks-data-register/assets/10578223/99665e81-b173-40a3-9dd3-5659d350b4d8)
 
 ## Site routing
