@@ -19,7 +19,7 @@ Both of these components are put into the header of requests which is then picke
 
 Eagle engine is comprised of the code that is common across several other government projects such as Day Use Pass and Attendance and Revenue. At the moment, these components and services are manually maintained across projects.
 
-NGDS toolkit are common components and services created and maintained by Digitalspace that are available via NPM. Ideally, all eagle engine components and services will moved to the NGDS toolkit.
+NGDS toolkit is comprised of common components and services created and maintained by Digitalspace that are available via NPM. Ideally, all eagle engine components and services will moved to the NGDS toolkit.
 
 ![pdr-admin-components drawio](https://github.com/bcgov/parks-data-register/assets/10578223/4be30263-0630-49dd-8cff-23bf045cb7bf)
 
