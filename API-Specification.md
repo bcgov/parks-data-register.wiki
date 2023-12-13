@@ -3,7 +3,7 @@ Note: All api calls require setting of the header `Authorization: None`
 #### Searching the data register
 
 <details>
- <summary><code>GET</code> <code><b>/</b></code> <code>(Search the data register)</code></summary>
+ <summary><code>GET</code> <code><b>/search</b></code> <code>(Search the data register)</code></summary>
 
 ##### Query String Parameters
 
