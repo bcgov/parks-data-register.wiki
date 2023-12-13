@@ -1,4 +1,4 @@
-Note: All api calls require setting of the header `Authorization: None`
+Note: All api calls require setting of the header `Authorization: None`.  Non-sysadmins (3rd party subscribers) cannot search for pending records.
 
 #### Getting web app configuration
 
@@ -45,6 +45,78 @@ Note: All api calls require setting of the header `Authorization: None`
 > ```
 
 </details>
+
+> ```javascript
+>  curl "https://dev-data.bcparks.ca/api/config -H "accept: application/json"
+> ```
+</details>
+
+#### Get all park names
+
+<details>
+ <summary><code>GET</code> <code><b>/api/parks/names</b></code> <code>(Get All Park Name information)</code></summary>
+
+##### Query String Parameters
+
+Note: At least one of the below parameters are required: Choose either 'status' or 'legalName'.
+
+> | name      |  type     | data type               | description                                                           |
+> |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
+> | legalName |  optional | string   | Provide text to search across the entire database  |
+> | status    |  optional | string   | Comma separated list of statuses: `established,pending,repealed` |
+
+##### Headers
+
+> | name      |  type     | data type               | description                                                           |
+> |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
+> | Authorization      |  required | string   | Use the string `None`  |
+> | x-api-key      |  required | string   | Provide the api key given to you by the data register team  |
+
+##### Responses
+
+> | http code     | content-type                      |
+> |---------------|-----------------------------------|
+> | `200`         | `application/json`                |
+
+> ```javascript
+>  curl "https://dev-data.bcparks.ca/api/parks/names?legalName=Golden Ears Park" -H "authorization: None" -H "accept: application/json" -H "x-api-key: <YOUR_API_KEY>"
+> ```
+
+</details>
+
+
+#### Get specific park information
+
+<details>
+ <summary><code>GET</code> <code><b>/api/parks/{identifier}/name</b></code> <code>(Get Specific Park Name information)</code></summary>
+
+Substitute {identifier} with either 0-prefixed numbers, or non-zero prefixed numbers. e.g. `0001` is equivalent to `1`
+
+##### Query String Parameters
+
+> | name      |  type     | data type               | description                                                           |
+> |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
+> | status    |  optional | string   | Comma separated list of statuses: `established,pending,repealed` |
+
+##### Headers
+
+> | name      |  type     | data type               | description                                                           |
+> |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
+> | Authorization      |  required | string   | Use the string `None`  |
+> | x-api-key      |  required | string   | Provide the api key given to you by the data register team  |
+
+##### Responses
+
+> | http code     | content-type                      |
+> |---------------|-----------------------------------|
+> | `200`         | `application/json`                |
+
+##### Example cURL request to the registry
+
+> ```javascript
+>  curl "https://dev-data.bcparks.ca/api/parks/0001/name?status=established" -H "authorization: None" -H "accept: application/json" -H "x-api-key: <YOUR_API_KEY>"
+> ```
+
 </details>
 
 
@@ -59,7 +131,7 @@ Note: All api calls require setting of the header `Authorization: None`
 > |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
 > | text      |  required | string   | Provide text to search across the entire database  |
 > | type      |  optional | string   | `protectedArea` is the only option at this time  |
-> | status    |  optional | string   | Comma separated list of statuses: `established,repealed` |
+> | status    |  optional | string   | Comma separated list of statuses: `established,pending,repealed` |
 
 ##### Headers
 
@@ -139,7 +211,7 @@ Note: All api calls require setting of the header `Authorization: None`
 >```
 </details>
 
-##### Example cURL
+##### Example cURL request to the registry
 
 > ```javascript
 >  curl "https://dev-data.bcparks.ca/api/search?text=Golden" -H "authorization: None" -H "accept: application/json" -H "x-api-key: <YOUR_API_KEY>"
