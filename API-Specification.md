@@ -120,6 +120,46 @@ Substitute {identifier} with either 0-prefixed numbers, or non-zero prefixed num
 </details>
 
 
+
+#### Update specific park information
+
+<details>
+ <summary><code>PUT</code> <code><b>/api/parks/{identifier}/name</b></code> <code>(Update Specific Park Name information)</code></summary>
+
+Substitute {identifier} with either 0-prefixed numbers, or non-zero prefixed numbers. e.g. `0001` is equivalent to `1`
+
+##### Query String Parameters
+
+> | name      |  type     | data type               | description                                                           |
+> |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
+> | updateType|  required | string   | Choose one of the following: `major,minor,repeal` |
+
+##### Headers
+
+> | name      |  type     | data type               | description                                                           |
+> |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
+> | Authorization      |  required | string   | Use the JWT from the OAuth login from KeyClaok  |
+> | x-api-key      |  required | string   | Provide the api key given to you by the data register team  |
+
+##### Post Body
+
+The post body will contain all the infomr
+
+##### Responses
+
+> | http code     | content-type                      |
+> |---------------|-----------------------------------|
+> | `200`         | `application/json`                |
+
+##### Example cURL request to the registry
+
+> ```javascript
+>  curl -X PUT "https://dev-data.bcparks.ca/api/parks/0001/name?status=established" -H "authorization: None" -H "accept: application/json" -H "x-api-key: <YOUR_API_KEY>"
+> ```
+
+</details>
+
+
 #### Searching the data register
 
 <details>
