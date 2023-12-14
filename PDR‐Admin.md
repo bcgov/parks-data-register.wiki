@@ -31,6 +31,8 @@ Anything to do with protected areas is placed in a module. The structure of the 
 
 ## Site routing
 
+![dr-admin-routing drawio](https://github.com/bcgov/parks-data-register/assets/10578223/02b199cf-23c8-41d9-b3e0-7edfe64129f4)
+
 # Services
 ## Breadcrumb
 TODO
